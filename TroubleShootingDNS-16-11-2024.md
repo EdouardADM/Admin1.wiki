@@ -69,10 +69,6 @@ Après avoir modifier le fichier je redémarre le service.
 Ca marche! Trop cool 😎
 
 # Situation 2 
-
-1: forward only
-2: @ soa
-3: soa named.conf option listen on
 ## Identification du problème
 
 Après avoir lancé les services, j'ai testé la connectivité à internet qui fonctionne mais il était impossible d'atteindre les machines du réseau. Le problème se situe donc dans la résolution DNS interne.
@@ -115,6 +111,31 @@ Je relance le service et fait un nslookup depuis Atelier vers soa.woodytoys.lab 
 
 # Situation 3 
 ## Identification du problème
+
+Après avoir lancé tous les services et vérifié qu'ils tournait bien, j'ai effectué des ping depuis Directeur, la connectivité à internet est bonne le problème apparait lorsqu'on veut ping une machine du réseau. 
+
+![image](https://github.com/user-attachments/assets/498d275d-499c-4615-b94a-827ef54c3e39)
+
+Je pense qu'il y a un problème de configuration avec le SOA et le résolveur.
+
 ## Collecte des symptômes
+
+J'ai fait une trace wireshark entre le soa et le switch en faisant un ping depuis le post Directeur et je constate encore une fois que la requête ne parvient pas au SOA. 
+![image](https://github.com/user-attachments/assets/83054e2f-0b55-43f3-b1cb-72c94732b47a)
+
+Je vais aller voir la configuration du résolveur pour voir pourquoi il ne délègue pas la requête.
+
 ## Description du problème 
+
+J'ai été voir dans le fichier named.conf du résolveur et j'ai constaté qu'il manquait la gestion de délégation de deux zones, woodytoys.lab et la zone inverse 0.168.192
+![image](https://github.com/user-attachments/assets/53d4f73b-d88c-45a5-8c39-6603fd6a63cb)
+
 ## Proposition de solution
+
+Je vais rajouter la configuration pour les deux zones.
+![image](https://github.com/user-attachments/assets/d1e40ab3-5bc1-47da-a8af-8f88f9dc4efb)
+
+Je sauvegarde et relance le service puis effectue un ping et un nslookup depuis le post Directeur et tout marche 😎
+
+![image](https://github.com/user-attachments/assets/f649aa87-3d6c-4c42-aca6-e4426a81108c)
+
