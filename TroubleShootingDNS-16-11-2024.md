@@ -43,7 +43,9 @@ J'ai démarré une capture wireshark sur le lien entre Directeur et le switch in
 ### Trace wireshark
 ![image](https://github.com/user-attachments/assets/bdcc775c-c7ef-44cf-8a36-dcba4f9193e9)
 Je remarque que sur les deux screenshot on arrive bien a contacter le resolver (192.168.0.2) mais la résolution est refusée.
+
 ## Description du problème 
+
 ### Trace wireshark 
 ![image](https://github.com/user-attachments/assets/a3e90c91-49b0-46d1-9637-77e4f1014db6)
 Ici je vois que le client demande une requête récursive mais que le résolveur ne les accepte pas.
@@ -82,11 +84,14 @@ J'ai fait une capture wireshark entre le SOA et le switch en faisant un dig depu
 ### Trace wireshark 
 ![image](https://github.com/user-attachments/assets/731f5619-f263-4d50-bee6-2b0085c0bcb7)
 
+## Description du problème 
+
 ### Fichier named.conf du résolveur
 ![image](https://github.com/user-attachments/assets/218bed27-930e-4583-9806-840a441f9b8a)
 
 En ouvrant le fichier named.conf du résolveur je remarque qu'il manque le forward only dans la zone woodytoys.lab. Cette option force le résolveur à envoyer la requête à l'adresse spécifiée sans essayer de la résoudre. 
 
+## Proposition de solution 
 ![image](https://github.com/user-attachments/assets/360a4cb7-324b-4722-bfb6-82f4857e90b5)
 
 Après avoir modifier le fichier je relance le service, je refait un dig depuis directeur sur une machine du réseau et fait une trace wireshark entre le SOA et le switch.
@@ -109,10 +114,6 @@ Je relance le service et fait un nslookup depuis Directeur vers soa.woodytoys.la
 ### nslookup depuis Directeur 
 ![image](https://github.com/user-attachments/assets/9aa6fee0-9220-406f-ace3-e1cd32ad6d1a)
 
-
-
-## Description du problème 
-## Proposition de solution 
 
 # Situation 3 
 ## Identification du problème
