@@ -96,6 +96,21 @@ Après avoir modifier le fichier je relance le service, je refait un dig depuis 
 
 Je remarque que le résolveur transfert bien la requête au SOA mais que celui-ci est injoignable. Je vais donc aller voir dans le SOA si il a bien été configurer.
 
+### Ficher named.conf
+![image](https://github.com/user-attachments/assets/917096d3-fbc8-48f5-8f8a-fdb4770dfcb1)
+
+En ouvrant le fichier named.conf du SOA je remarque que l'adresse sur laquelle il écoute n'est pas la bonne, je la change donc en mettant 192.168.0.3 ou any.
+
+### Ficher named.conf corrigé
+![image](https://github.com/user-attachments/assets/bd9f2998-3155-40c0-ab92-8009ca90b324)
+
+Je relance le service et fait un nslookup depuis Directeur vers soa.woodytoys.lab et il me renvoie bien la bonne adresse (192.168.0.3)
+
+### nslookup depuis Directeur 
+![image](https://github.com/user-attachments/assets/9aa6fee0-9220-406f-ace3-e1cd32ad6d1a)
+
+
+
 ## Description du problème 
 ## Proposition de solution 
 
