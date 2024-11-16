@@ -49,6 +49,7 @@ Je remarque que sur les deux screenshot on arrive bien a contacter le resolver (
 Ici je vois que le client demande une requête récursive mais que le résolveur ne les accepte pas.
 ### Fichier de configuration du résolveur named.conf
 ![image](https://github.com/user-attachments/assets/10ee70ef-6997-41ca-bde1-238eba5fb131)
+
 Je constate que l'adresse réseau autorisé pour la récursion n'est pas la bonne (192.168.1.0/24 à la place de 192.168.0.0/24). 
 
 ## Proposition de solution 
