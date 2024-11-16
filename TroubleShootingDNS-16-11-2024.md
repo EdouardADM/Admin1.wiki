@@ -109,8 +109,8 @@ En ouvrant le fichier named.conf du SOA je remarque que l'adresse sur laquelle i
 ### Ficher named.conf corrigé
 ![image](https://github.com/user-attachments/assets/bd9f2998-3155-40c0-ab92-8009ca90b324)
 
-Je relance le service et fait un nslookup depuis Directeur vers soa.woodytoys.lab et il me renvoie bien la bonne adresse (192.168.0.3)
-![image](https://github.com/user-attachments/assets/9aa6fee0-9220-406f-ace3-e1cd32ad6d1a)
+Je relance le service et fait un nslookup depuis Atelier vers soa.woodytoys.lab et il me renvoie bien la bonne adresse (192.168.0.3)
+![image](https://github.com/user-attachments/assets/33f564b4-7c00-4a5c-a589-8a9669999e4b)
 
 
 # Situation 3 
