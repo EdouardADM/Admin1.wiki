@@ -77,6 +77,25 @@ Après avoir lancé les services, j'ai testé la connectivité à internet qui f
 ![image](https://github.com/user-attachments/assets/e5722ec9-490a-45fd-b120-3cf466b11025)
 
 ## Collecte des symptômes
+
+J'ai fait une capture wireshark entre le SOA et le switch en faisant un dig depuis Directeur sur la machine dhcp.woodytoys.lab et je remarque que le client n'arrive pas à joindre le SOA, ca pourrai venir du fait que le résolveur ne délègue pas la requête DNS au SOA. 
+### Trace wireshark 
+![image](https://github.com/user-attachments/assets/731f5619-f263-4d50-bee6-2b0085c0bcb7)
+
+### Fichier named.conf du résolveur
+![image](https://github.com/user-attachments/assets/218bed27-930e-4583-9806-840a441f9b8a)
+
+En ouvrant le fichier named.conf du résolveur je remarque qu'il manque le forward only dans la zone woodytoys.lab. Cette option force le résolveur à envoyer la requête à l'adresse spécifiée sans essayer de la résoudre. 
+
+![image](https://github.com/user-attachments/assets/360a4cb7-324b-4722-bfb6-82f4857e90b5)
+
+Après avoir modifier le fichier je relance le service, je refait un dig depuis directeur sur une machine du réseau et fait une trace wireshark entre le SOA et le switch.
+
+### Trace entre SOA et le switch
+![image](https://github.com/user-attachments/assets/ab03c55a-b1bd-47f3-8129-9d969bd81188)
+
+Je remarque que le résolveur transfert bien la requête au SOA mais que celui-ci est injoignable. Je vais donc aller voir dans le SOA si il a bien été configurer.
+
 ## Description du problème 
 ## Proposition de solution 
 
