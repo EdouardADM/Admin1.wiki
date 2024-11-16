@@ -36,7 +36,18 @@ Toujours depuis le post j'ai effectué un ping vers 8.8.8.8 qui fonctionne (conn
 
 
 ## Collecte des symptômes
+J'ai démarré une capture wireshark sur le lien entre Directeur et le switch interne. A partir de la j'ai utiliser nslookup pour obtenir plus d'informations sur www.google.com et générer des enregistrement DNS sur wireshark.
+## nslookup
+![image](https://github.com/user-attachments/assets/57aa361b-6946-48df-ae3a-872554768fa1)
+
+## Trace wireshark
+![image](https://github.com/user-attachments/assets/bdcc775c-c7ef-44cf-8a36-dcba4f9193e9)
+Je remarque que sur les deux screenshot on arrive bien a contacter le resolver (192.168.0.2) mais la résolution est refusée.
 ## Description du problème 
+## Trace wireshark 
+![image](https://github.com/user-attachments/assets/a3e90c91-49b0-46d1-9637-77e4f1014db6)
+Ici je vois que le client demande une requête récursive mais que le résolveur ne les accepte pas.
+
 ## Proposition de solution 
 
 # Situation 2 
