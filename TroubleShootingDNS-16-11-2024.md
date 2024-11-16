@@ -58,6 +58,7 @@ Il suffit de modifier le fichier de configuration en corrigeant l'erreur mention
 
 ### Modification du fichier /etc/bind/named.conf
 ![image](https://github.com/user-attachments/assets/91fba2a8-3594-4ece-82e1-1338ec7eda14)
+
 Après avoir modifier le fichier je redémarre le service.
 
 ### Ping www.google.com
