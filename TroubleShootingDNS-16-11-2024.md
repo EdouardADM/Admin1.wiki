@@ -67,7 +67,15 @@ Après avoir modifier le fichier je redémarre le service.
 Ca marche! Trop cool 😎
 
 # Situation 2 
+
+1: forward only
+2: @ soa
+3: soa named.conf option listen on
 ## Identification du problème
+
+Après avoir lancé les services, j'ai testé la connectivité à internet qui fonctionne mais il était impossible d'atteindre les machines du réseau. Le problème se situe donc dans la résolution DNS interne.
+![image](https://github.com/user-attachments/assets/e5722ec9-490a-45fd-b120-3cf466b11025)
+
 ## Collecte des symptômes
 ## Description du problème 
 ## Proposition de solution 
