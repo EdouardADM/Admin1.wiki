@@ -54,6 +54,17 @@ Je constate que l'adresse réseau autorisé pour la récursion n'est pas la bonn
 
 ## Proposition de solution 
 
+Il suffit de modifier le fichier de configuration en corrigeant l'erreur mentionnée ci-dessus.
+
+### Modification du fichier /etc/bind/named.conf
+![image](https://github.com/user-attachments/assets/91fba2a8-3594-4ece-82e1-1338ec7eda14)
+Après avoir modifier le fichier je redémarre le service.
+
+### Ping www.google.com
+![image](https://github.com/user-attachments/assets/d2f15a4e-208d-4d0c-98d0-df5c44d7eb46)
+
+Ca marche! Trop cool 😎
+
 # Situation 2 
 ## Identification du problème
 ## Collecte des symptômes
