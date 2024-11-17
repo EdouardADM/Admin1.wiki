@@ -22,8 +22,8 @@ Liste des outils : Wireshark, ping, traceroute, ip a, dig/nslookup, netstat, aff
 
 # Situation 1 
 ## Identification du problème
-Après avoir allumé les services et vérifié qu'ils sont bien démarré, aucune erreur s'est présentée. Depuis directeur j'ai fait un ifconfig afin de voir si il avait bien une ip, donc le service DHCP fonctionne.
-Toujours depuis le post j'ai effectué un ping vers 8.8.8.8 qui fonctionne (connectivité à internet OK), j'ai essayé ensuite www.google.com qui a échoué, il y a donc un problème avec le résolveur. 
+Après avoir allumé les services et vérifié qu'ils sont bien démarrés, aucune erreur ne s'est présentée. Depuis directeur j'ai fait un ifconfig afin de voir si il avait bien une ip, donc le service DHCP fonctionne.
+Toujours depuis le poste j'ai effectué un ping vers 8.8.8.8 qui fonctionne (connectivité à internet OK), j'ai essayé ensuite www.google.com qui a échoué, il y a donc un problème avec le résolveur. 
 
 ### Configuration DHCP
 ![image](https://github.com/user-attachments/assets/1df92ba3-7b4e-4144-9ec5-03a17dde6a60)
@@ -36,23 +36,23 @@ Toujours depuis le post j'ai effectué un ping vers 8.8.8.8 qui fonctionne (conn
 
 
 ## Collecte des symptômes
-J'ai démarré une capture wireshark sur le lien entre Directeur et le switch interne. A partir de la j'ai utiliser nslookup pour obtenir plus d'informations sur www.google.com et générer des enregistrement DNS sur wireshark.
+J'ai démarré une capture wireshark sur le lien entre Directeur et le switch interne. A partir de là j'ai utiliser nslookup pour obtenir plus d'informations sur www.google.com et générer des enregistrements DNS sur wireshark.
 ### nslookup
 ![image](https://github.com/user-attachments/assets/57aa361b-6946-48df-ae3a-872554768fa1)
 
 ### Trace wireshark
 ![image](https://github.com/user-attachments/assets/bdcc775c-c7ef-44cf-8a36-dcba4f9193e9)
-Je remarque que sur les deux screenshot on arrive bien a contacter le resolver (192.168.0.2) mais la résolution est refusée.
+Je remarque que sur les deux screenshots on arrive bien a contacter le résolver (192.168.0.2) mais la résolution est refusée.
 
 ## Description du problème 
 
 ### Trace wireshark 
 ![image](https://github.com/user-attachments/assets/a3e90c91-49b0-46d1-9637-77e4f1014db6)
-Ici je vois que le client demande une requête récursive mais que le résolveur ne les accepte pas.
+Ici je vois que le client fait une requête récursive mais que le résolveur ne les accepte pas.
 ### Fichier de configuration du résolveur named.conf
 ![image](https://github.com/user-attachments/assets/10ee70ef-6997-41ca-bde1-238eba5fb131)
 
-Je constate que l'adresse réseau autorisé pour la récursion n'est pas la bonne (192.168.1.0/24 à la place de 192.168.0.0/24). 
+Je constate que l'adresse réseau autorisée pour la récursion n'est pas la bonne (192.168.1.0/24 à la place de 192.168.0.0/24). 
 
 ## Proposition de solution 
 
@@ -61,7 +61,7 @@ Il suffit de modifier le fichier de configuration en corrigeant l'erreur mention
 ### Modification du fichier /etc/bind/named.conf
 ![image](https://github.com/user-attachments/assets/91fba2a8-3594-4ece-82e1-1338ec7eda14)
 
-Après avoir modifier le fichier je redémarre le service.
+Après avoir modifié le fichier je redémarre le service.
 
 ### Ping www.google.com
 ![image](https://github.com/user-attachments/assets/d2f15a4e-208d-4d0c-98d0-df5c44d7eb46)
@@ -71,12 +71,12 @@ Ca marche! Trop cool 😎
 # Situation 2 
 ## Identification du problème
 
-Après avoir lancé les services, j'ai testé la connectivité à internet qui fonctionne mais il était impossible d'atteindre les machines du réseau. Le problème se situe donc dans la résolution DNS interne.
+Après avoir lancé les services, j'ai testé la connectivité à internet qui fonctionne mais il était impossible d'atteindre les machines du réseau via leur nom. Le problème se situe donc dans la résolution DNS interne.
 ![image](https://github.com/user-attachments/assets/e5722ec9-490a-45fd-b120-3cf466b11025)
 
 ## Collecte des symptômes
 
-J'ai fait une capture wireshark entre le SOA et le switch en faisant un dig depuis Directeur sur la machine dhcp.woodytoys.lab et je remarque que le client n'arrive pas à joindre le SOA, ca pourrai venir du fait que le résolveur ne délègue pas la requête DNS au SOA. 
+J'ai fait une capture wireshark entre le SOA et le switch en faisant un dig depuis Directeur sur la machine dhcp.woodytoys.lab et je remarque que le résolveur n'arrive pas à joindre le SOA (il ne reçoit aucune requête), ça pourrai venir du fait que le résolveur ne délègue pas la requête DNS au SOA. 
 ### Trace wireshark 
 ![image](https://github.com/user-attachments/assets/731f5619-f263-4d50-bee6-2b0085c0bcb7)
 
@@ -90,12 +90,12 @@ En ouvrant le fichier named.conf du résolveur je remarque qu'il manque le forwa
 ## Proposition de solution 
 ![image](https://github.com/user-attachments/assets/360a4cb7-324b-4722-bfb6-82f4857e90b5)
 
-Après avoir modifier le fichier je relance le service, je refait un dig depuis directeur sur une machine du réseau et fait une trace wireshark entre le SOA et le switch.
+Après avoir modifié le fichier je relance le service, je refait un dig depuis directeur sur une machine du réseau et fait une trace wireshark entre le SOA et le switch.
 
 ### Trace entre SOA et le switch
 ![image](https://github.com/user-attachments/assets/ab03c55a-b1bd-47f3-8129-9d969bd81188)
 
-Je remarque que le résolveur transfert bien la requête au SOA mais que celui-ci est injoignable. Je vais donc aller voir dans le SOA si il a bien été configurer.
+Je remarque que le résolveur transfère bien la requête au SOA mais que celui-ci est injoignable. Je vais donc aller voir dans le SOA si il a bien été configurer.
 
 ### Ficher named.conf
 ![image](https://github.com/user-attachments/assets/917096d3-fbc8-48f5-8f8a-fdb4770dfcb1)
@@ -127,7 +127,7 @@ Je vais aller voir la configuration du résolveur pour voir pourquoi il ne dél�
 
 ## Description du problème 
 
-J'ai été voir dans le fichier named.conf du résolveur et j'ai constaté qu'il manquait la gestion de délégation de deux zones, woodytoys.lab et la zone inverse 0.168.192
+J'ai été voir dans le fichier named.conf du résolveur et j'ai constaté qu'il manquait la gestion de délégation de deux zones, woodytoys.lab et la zone inverse.
 ![image](https://github.com/user-attachments/assets/53d4f73b-d88c-45a5-8c39-6603fd6a63cb)
 
 ## Proposition de solution
@@ -135,7 +135,7 @@ J'ai été voir dans le fichier named.conf du résolveur et j'ai constaté qu'il
 Je vais rajouter la configuration pour les deux zones.
 ![image](https://github.com/user-attachments/assets/d1e40ab3-5bc1-47da-a8af-8f88f9dc4efb)
 
-Je sauvegarde et relance le service puis effectue un ping et un nslookup depuis le post Directeur et tout marche 😎
+Je sauvegarde et relance le service puis effectue un ping et un nslookup depuis le poste Directeur et tout marche 😎
 
 ![image](https://github.com/user-attachments/assets/f649aa87-3d6c-4c42-aca6-e4426a81108c)
 
